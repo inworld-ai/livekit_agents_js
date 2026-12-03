@@ -13,15 +13,15 @@ catalogs:
       specifier: ^8.5.10
       version: 8.18.1
     ws:
-      specifier: ^8.21.0
-      version: 8.21.3
+      specifier: ^8.23.0
+      version: 8.23.1
 
 overrides:
   adm-zip@<0.6.1: ^0.6.1
   uuid@<11.1.1: ^11.1.1
   lodash@<4.18.0: ^4.18.0
   protobufjs@<7.6.5: ^7.6.5
-  ws@>=8.0.0 <8.21.0: ^8.21.0
+  ws@>=8.0.0 <8.23.0: ^8.23.0
   read-yaml-file@<2.0.0: ^2.1.0
   js-yaml@<3.15.1: ^4.3.2
   js-yaml@>=4.0.0 <4.3.2: ^4.3.2
@@ -213,7 +213,7 @@ importers:
         version: 1.5.1
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
       pidusage:
         specifier: ^4.0.1
         version: 4.0.1
@@ -228,7 +228,7 @@ importers:
         version: 0.35.5(@types/node@22.19.1)
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
       zod-to-json-schema:
         specifier: ^3.24.6
         version: 3.25.2(zod@4.6.6)
@@ -400,7 +400,7 @@ importers:
         version: 2.20.0
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@types/node':
         specifier: ^22.5.5
@@ -425,7 +425,7 @@ importers:
         version: 2.20.0
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -483,7 +483,7 @@ importers:
   plugins/assemblyai:
     dependencies:
       ws:
-        specifier: ^8.23.0
+        specifier: 'catalog:'
         version: 8.23.1
     devDependencies:
       '@livekit/agents':
@@ -540,10 +540,10 @@ importers:
         version: 17.2.3
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -602,10 +602,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
-      zod:
-        specifier: ^3.25.76 || ^4.1.8
-        version: 4.3.6
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -634,6 +631,9 @@ importers:
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.6
 
   plugins/cerebras:
     dependencies:
@@ -642,7 +642,7 @@ importers:
         version: 3.1.3
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -673,7 +673,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -735,7 +735,7 @@ importers:
         version: 1.1.1
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -772,7 +772,7 @@ importers:
         version: 3.1.3
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -818,7 +818,7 @@ importers:
         version: 0.4.0
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -873,7 +873,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -941,7 +941,7 @@ importers:
         version: 2.20.0
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -972,7 +972,7 @@ importers:
         version: 2.20.0
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1028,7 +1028,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1053,7 +1053,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1134,7 +1134,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1190,10 +1190,10 @@ importers:
     dependencies:
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
       zod:
         specifier: ^3.25.76 || ^4.1.8
         version: 4.6.6
@@ -1227,7 +1227,7 @@ importers:
     dependencies:
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
       zod:
         specifier: ^3.25.76 || ^4.1.8
         version: 4.6.6
@@ -1302,7 +1302,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:^
@@ -1342,7 +1342,7 @@ importers:
         version: 0.0.1
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1401,7 +1401,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1438,7 +1438,7 @@ importers:
         version: 1.24.3
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1469,7 +1469,7 @@ importers:
     dependencies:
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -1624,10 +1624,10 @@ importers:
     dependencies:
       openai:
         specifier: ^6.8.1
-        version: 6.8.1(ws@8.21.3)(zod@4.6.6)
+        version: 6.8.1(ws@8.23.1)(zod@4.6.6)
       ws:
         specifier: 'catalog:'
-        version: 8.21.3
+        version: 8.23.1
     devDependencies:
       '@livekit/agents':
         specifier: workspace:*
@@ -5045,7 +5045,7 @@ packages:
     resolution: {integrity: sha512-ACifslrVgf+maMz9vqwMP4+v9qvx5Yzssydizks8n+YUJ6YwUoxj51sKRQ8HYMfR6wgKLSIlaI108ZwCk+8yig==}
     hasBin: true
     peerDependencies:
-      ws: ^8.21.0
+      ws: ^8.23.0
       zod: ^3.25 || ^4.0
     peerDependenciesMeta:
       ws:
@@ -5948,18 +5948,6 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@8.23.1:
     resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
@@ -5992,9 +5980,6 @@ packages:
     resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
     peerDependencies:
       zod: ^3.25.28 || ^4
-
-  zod@4.3.6:
-    resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
 
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
@@ -6310,7 +6295,7 @@ snapshots:
       google-auth-library: 10.6.2
       p-retry: 4.6.2
       protobufjs: 7.6.5
-      ws: 8.21.3
+      ws: 8.23.1
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.6)
     transitivePeerDependencies:
@@ -6804,7 +6789,7 @@ snapshots:
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.6)
       '@opentelemetry/semantic-conventions': 1.43.0
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.6
       zod-to-json-schema: 3.25.2(zod@4.6.6)
     optionalDependencies:
@@ -9227,7 +9212,7 @@ snapshots:
       bent: 7.3.12
       https-proxy-agent: 4.0.0
       uuid: 11.1.1
-      ws: 8.21.3
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -9382,9 +9367,9 @@ snapshots:
       platform: 1.3.6
       protobufjs: 7.6.5
 
-  openai@6.8.1(ws@8.21.3)(zod@4.6.6):
+  openai@6.8.1(ws@8.23.1)(zod@4.6.6):
     optionalDependencies:
-      ws: 8.21.3
+      ws: 8.23.1
       zod: 4.6.6
 
   optionator@0.9.4:
@@ -9443,7 +9428,7 @@ snapshots:
 
   phonic@0.32.30:
     dependencies:
-      ws: 8.21.3
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -10537,8 +10522,6 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.3: {}
-
   ws@8.23.1: {}
 
   y18n@5.0.8: {}
@@ -10560,7 +10543,5 @@ snapshots:
   zod-to-json-schema@3.25.2(zod@4.6.6):
     dependencies:
       zod: 4.6.6
-
-  zod@4.3.6: {}
 
   zod@4.6.6: {}

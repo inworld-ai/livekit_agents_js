@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { JSONSchema7 } from 'json-schema';
 import { z } from 'zod';
+import * as z3 from 'zod/v3';
 import * as z4 from 'zod/v4';
 import type { Agent } from '../voice/agent.js';
 import type { RunContext, UnknownUserData } from '../voice/run_context.js';
@@ -853,7 +854,7 @@ function injectConfirmDuplicateParameter(parameters: any): any {
     if (typeof maybeObjectSchema.extend === 'function') {
       const confirmSchema = isZod4Schema(parameters)
         ? z4.boolean().nullable().describe(CONFIRM_DUPLICATE_DESCRIPTION)
-        : z.boolean().nullable().describe(CONFIRM_DUPLICATE_DESCRIPTION);
+        : z3.boolean().nullable().describe(CONFIRM_DUPLICATE_DESCRIPTION);
       return maybeObjectSchema.extend({ [CONFIRM_DUPLICATE_PARAM]: confirmSchema });
     }
     throw new Error('Tool parameters must be a Zod object schema (z.object(...))');

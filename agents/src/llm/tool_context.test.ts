@@ -20,6 +20,7 @@ import {
   tool,
 } from './tool_context.js';
 import { createToolOptions, oaiParams } from './utils.js';
+import { isZodObjectSchema, isZodSchema } from './zod-utils.js';
 
 describe('tools object compatibility', () => {
   it('preserves metadata on named tools and through anonymous tool normalization', () => {
@@ -148,15 +149,32 @@ describe('Tool Context', () => {
       expect(result).toMatchSnapshot();
     });
 
-    it('should handle optional fields', () => {
-      const schema = z.object({
-        name: z.string().describe('The user name'),
-        age: z.number().optional().describe('The user age'),
+    it('should handle Zod v3 optional fields', () => {
+      const schema = z3.object({
+        name: z3.string().describe('The user name'),
+        age: z3.number().optional().describe('The user age'),
       });
 
       const result = oaiParams(schema);
 
       expect(result).toMatchSnapshot();
+    });
+
+    it('should leave Zod v4 optional fields omittable', () => {
+      const schema = z.object({
+        name: z.string().describe('The user name'),
+        age: z.number().optional().describe('The user age'),
+      });
+
+      expect(oaiParams(schema)).toEqual({
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          name: { type: 'string', description: 'The user name' },
+          age: { type: 'number', description: 'The user age' },
+        },
+        required: ['name'],
+      });
     });
 
     it('should handle fields without descriptions', () => {
@@ -215,33 +233,37 @@ describe('Tool Context', () => {
       expect(testFunction.flags & ToolFlag.CANCELLABLE).toBeTruthy();
     });
 
-    it('injects and strips confirm duplicate parameter for zod schemas', async () => {
-      let receivedArgs: Record<string, unknown> | undefined;
-      const testFunction = tool({
-        name: 'confirmDuplicateZod',
-        description: 'Test confirm duplicate with zod',
-        parameters: z.object({
-          query: z.string(),
-        }),
-        onDuplicate: 'confirm',
-        execute: async (args) => {
-          receivedArgs = args;
-          return 'ok';
-        },
-      });
+    it.each([
+      { version: 'v3', schema: z3.object({ query: z3.string() }) },
+      { version: 'v4', schema: z4.object({ query: z4.string() }) },
+    ])(
+      'injects and strips confirm duplicate parameter for Zod $version schemas',
+      async ({ schema }) => {
+        let receivedArgs: Record<string, unknown> | undefined;
+        const testFunction = tool({
+          name: 'confirmDuplicateZod',
+          description: 'Test confirm duplicate with zod',
+          parameters: schema,
+          onDuplicate: 'confirm',
+          execute: async (args) => {
+            receivedArgs = args;
+            return 'ok';
+          },
+        });
 
-      const params = oaiParams(testFunction.parameters);
-      expect(params.properties).toHaveProperty(CONFIRM_DUPLICATE_PARAM);
-      expect(params.required).toContain(CONFIRM_DUPLICATE_PARAM);
+        const params = oaiParams(testFunction.parameters);
+        expect(params.properties).toHaveProperty(CONFIRM_DUPLICATE_PARAM);
+        expect(params.required).toContain(CONFIRM_DUPLICATE_PARAM);
 
-      const result = await testFunction.execute(
-        { query: 'flights', [CONFIRM_DUPLICATE_PARAM]: true },
-        createToolOptions('confirm-zod'),
-      );
+        const result = await testFunction.execute(
+          { query: 'flights', [CONFIRM_DUPLICATE_PARAM]: true },
+          createToolOptions('confirm-zod'),
+        );
 
-      expect(result).toBe('ok');
-      expect(receivedArgs).toEqual({ query: 'flights' });
-    });
+        expect(result).toBe('ok');
+        expect(receivedArgs).toEqual({ query: 'flights' });
+      },
+    );
 
     it('injects and strips confirm duplicate parameter for raw JSON schemas', async () => {
       let receivedArgs: Record<string, unknown> | undefined;
@@ -357,9 +379,9 @@ describe('Tool Context', () => {
 
         expect(simpleAction.type).toBe('function');
         expect(simpleAction.description).toBe('Perform a simple action');
-        expect(simpleAction.parameters).toBeDefined();
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        expect((simpleAction.parameters as any)._def.typeName).toBe('ZodObject');
+        const { parameters } = simpleAction;
+        expect(isZodSchema(parameters) && isZodObjectSchema(parameters)).toBe(true);
+        expect(oaiParams(parameters)).toMatchObject({ type: 'object', properties: {} });
 
         const result = await simpleAction.execute({}, createToolOptions('123'));
         expect(result).toBe('Action performed');
