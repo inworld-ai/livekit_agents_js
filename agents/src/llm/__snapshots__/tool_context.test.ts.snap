@@ -1,5 +1,28 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`Tool Context > oaiParams > should handle Zod v3 optional fields 1`] = `
+{
+  "additionalProperties": false,
+  "properties": {
+    "age": {
+      "type": [
+        "number",
+        "null",
+      ],
+    },
+    "name": {
+      "description": "The user name",
+      "type": "string",
+    },
+  },
+  "required": [
+    "name",
+    "age",
+  ],
+  "type": "object",
+}
+`;
+
 exports[`Tool Context > oaiParams > should handle array fields 1`] = `
 {
   "additionalProperties": false,
@@ -93,29 +116,6 @@ exports[`Tool Context > oaiParams > should handle fields without descriptions 1`
       "type": "number",
     },
     "name": {
-      "type": "string",
-    },
-  },
-  "required": [
-    "name",
-    "age",
-  ],
-  "type": "object",
-}
-`;
-
-exports[`Tool Context > oaiParams > should handle optional fields 1`] = `
-{
-  "additionalProperties": false,
-  "properties": {
-    "age": {
-      "type": [
-        "number",
-        "null",
-      ],
-    },
-    "name": {
-      "description": "The user name",
       "type": "string",
     },
   },
