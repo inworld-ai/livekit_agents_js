@@ -1,0 +1,24 @@
+diff --git a/dist/lib/utils/fs.js b/dist/lib/utils/fs.js
+index 5bb16d0a8ea803f59c8618b2fa4fea093b12bb19..35310e450ea63c16fa193b5ae741cb36b5b51172 100644
+--- a/dist/lib/utils/fs.js
++++ b/dist/lib/utils/fs.js
+@@ -184,7 +184,9 @@ exports.copySync = copySync;
+  */
+ function glob(pattern, root, options = {}) {
+     const result = [];
+-    const mini = new minimatch_1.Minimatch((0, paths_1.normalizePath)(pattern));
++    const normalizedPattern = (0, paths_1.normalizePath)(pattern);
++    const mini = new minimatch_1.Minimatch(normalizedPattern);
++    const directoryMatcher = new minimatch_1.Minimatch(normalizedPattern, { partial: true, flipNegate: true });
+     const dirs = [(0, paths_1.normalizePath)(root).split("/")];
+     // cache of real paths to avoid infinite recursion
+     const symlinkTargetsSeen = new Set();
+@@ -205,7 +207,7 @@ function glob(pattern, root, options = {}) {
+     };
+     const handleDirectory = (path) => {
+         const childPath = [...dir, path];
+-        if (mini.set.some((row) => mini.matchOne(childPath, row, /* partial */ true))) {
++        if (directoryMatcher.match(childPath.join("/"))) {
+             dirs.push(childPath);
+         }
+     };
