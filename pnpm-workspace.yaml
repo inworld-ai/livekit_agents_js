@@ -67,6 +67,7 @@ overrides:
   'hono@>=4.0.0 <4.13.16': ^4.13.16
   '@hono/node-server@>=2.0.0 <2.1.6': ^2.1.6
   'fast-copy@>=3.0.0 <3.1.0': ^3.1.0
+  'vitest@>=4.1.0 <4.1.12': 4.1.12
 
 allowBuilds:
   '@google/genai': true

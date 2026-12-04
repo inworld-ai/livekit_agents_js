@@ -2,4 +2,4 @@
 "@livekit/agents": patch
 ---
 
-Patch vulnerable transitive dependencies in the agent runtime and build tooling.
+Update this repository’s pnpm lockfile resolutions for Cross Spawn, Hono, and related tooling. Installed packages resolve transitives through the consumer’s own lockfile.
