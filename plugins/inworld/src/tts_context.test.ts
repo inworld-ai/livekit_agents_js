@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 import { initializeLogger, tokenize } from '@livekit/agents';
-import { EventEmitter, once } from 'node:events';
+import { EventEmitter, on, once } from 'node:events';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as ws from 'ws';
 import { TTS } from './tts.js';
@@ -116,16 +116,23 @@ describe('inworld TTS context lifecycle', () => {
     await waitFor('send_text');
     const old = await provider.pool.getConnection();
     const [peer] = server.clients;
-    peer!.send(connectionStatus('OTHER'));
-    await once(old, 'message');
+    const sendStatus = async (errorType: string) => {
+      const frame = connectionStatus(errorType);
+      // The create acknowledgement can still be in flight when the server sees send_text.
+      const messages = on(old, 'message');
+      peer!.send(frame);
+      for await (const [data] of messages) {
+        if (data.toString() === frame) return;
+      }
+    };
+
+    await sendStatus('OTHER');
     expect(await provider.pool.getConnection()).toBe(old);
-    peer!.send(connectionStatus('SERVER_DRAINING'));
-    await once(old, 'message');
+    await sendStatus('SERVER_DRAINING');
     const next = await provider.pool.getConnection();
     expect(next).not.toBe(old);
     expect(old.readyState).toBe(ws.WebSocket.OPEN);
-    peer!.send(connectionStatus('SERVER_DRAINING'));
-    await once(old, 'message');
+    await sendStatus('SERVER_DRAINING');
     const later = provider.stream();
     later.pushText('Next turn.');
     later.endInput();
