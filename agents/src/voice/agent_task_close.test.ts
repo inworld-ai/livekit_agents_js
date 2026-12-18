@@ -263,11 +263,12 @@ it.each(['success', 'failure'] as const)(
     try {
       await session.start({ agent });
       const parentActivity = agent._agentActivity!;
-      session.generateReply({ userInput: 'transfer' });
+      const transferReply = session.generateReply({ userInput: 'transfer' });
       expect(await result.await).toBe(outcome === 'success' ? 'done' : failure);
       expect(session._activity).toBe(parentActivity);
       expect(parentActivity.schedulingPaused).toBe(false);
       expect(task._agentActivity).toBeUndefined();
+      await transferReply.waitForPlayout();
       await vi.waitFor(() => expect(parentActivity.currentSpeech).toBeUndefined());
       session.generateReply({ userInput: 'next turn' });
       await vi.waitFor(() => expect(answered).toHaveBeenCalledOnce());

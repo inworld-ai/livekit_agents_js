@@ -1136,7 +1136,9 @@ describe('Inference TTS gateway drain', () => {
         }
 
         if (state === 'closed') {
-          const closed = once(first, 'close');
+          const pooledSocket = await tts.pool.get();
+          tts.pool.put(pooledSocket);
+          const closed = Promise.all([once(first, 'close'), once(pooledSocket, 'close')]);
           first.close();
           await closed;
         } else {
