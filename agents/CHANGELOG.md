@@ -1,5 +1,13 @@
 # @livekit/agents
 
+## 1.11.2
+
+### Patch Changes
+
+- Update the repository's pnpm lockfile to patched glob and minimatch versions for build tooling. - [#35](https://github.com/inworld-ai/livekit_agents_js/pull/35) ([@Gugic](https://github.com/Gugic))
+- Update this repository’s pnpm lockfile resolutions for Cross Spawn, Hono, and related tooling. Installed packages resolve transitives through the consumer’s own lockfile. - [#33](https://github.com/inworld-ai/livekit_agents_js/pull/33) ([@Gugic](https://github.com/Gugic))
+- Update the workspace lockfile to patched Vite and Protobuf.js versions. Synchronize the agent lifecycle tests with reply completion and pooled WebSocket closure. - [#37](https://github.com/inworld-ai/livekit_agents_js/pull/37) ([@Gugic](https://github.com/Gugic))
+
 ## 1.11.1
 
 ### Patch Changes
