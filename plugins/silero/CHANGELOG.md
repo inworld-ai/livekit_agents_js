@@ -1,5 +1,11 @@
 # @livekit/agents-plugin-silero
 
+## 1.11.2
+
+### Patch Changes
+
+- Updated dependencies: @livekit/agents@1.11.2
+
 ## 1.11.1
 
 ### Patch Changes
